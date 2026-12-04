@@ -1,4 +1,4 @@
-import { db, fail, json, pagination } from '../../_shared/db.js';
+import { db, fail, json, pagination } from '../_shared/db.js';
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url); const { page, limit, offset } = pagination(url, 8);

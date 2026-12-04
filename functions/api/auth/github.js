@@ -1,4 +1,4 @@
-import { cookie, STATE_COOKIE } from '../_shared/auth.js';
+import { cookie, STATE_COOKIE } from '../../_shared/auth.js';
 
 export async function onRequestGet({ request, env }) {
   if (!env.GITHUB_CLIENT_ID) return new Response('GitHub OAuth 尚未配置。请在 Cloudflare Pages 设置 GITHUB_CLIENT_ID。', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } });

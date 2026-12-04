@@ -1,4 +1,4 @@
-import { db, fail, json, readJson, requireAdmin, parseNovelInput } from '../../../../_shared/db.js';
+import { db, fail, json, readJson, requireAdmin, parseNovelInput } from '../../../_shared/db.js';
 
 export async function onRequestPut({ request, env, params }) {
   const auth = await requireAdmin(request, env); if (auth.response) return auth.response;

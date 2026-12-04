@@ -1,4 +1,4 @@
-import { db, ensureUser, fail, json, requireUser } from '../../_shared/db.js';
+import { db, ensureUser, fail, json, requireUser } from '../_shared/db.js';
 
 export async function onRequestGet({ request, env }) {
   const auth = await requireUser(request, env); if (auth.response) return auth.response;
