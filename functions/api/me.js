@@ -1,6 +1,6 @@
-import { readSession } from '../_shared/auth.js';
+import { isAdmin, json, userFromRequest } from '../_shared/db.js';
 
 export async function onRequestGet({ request, env }) {
-  const user = await readSession(request, env.SESSION_SECRET);
-  return Response.json({ user }, { headers: { 'Cache-Control': 'no-store', 'Vary': 'Cookie' } });
+  const user = await userFromRequest(request, env);
+  return json({ user, isAdmin: await isAdmin(user, env) }, 200, { Vary: 'Cookie' });
 }

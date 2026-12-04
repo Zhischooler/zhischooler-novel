@@ -1,62 +1,46 @@
 # 纸间 · 小说阅读站
 
-一个从零搭建的中文小说阅读站，使用 Cloudflare Pages Functions 提供 GitHub OAuth 登录。前端为原生 HTML/CSS/JavaScript，无构建步骤、无付费依赖，也不接银行卡或支付。
+基于 Cloudflare Pages Functions、D1 和 GitHub OAuth 的中文小说站。包含作品列表及分页、章节阅读、登录用户书架与阅读进度、管理员作品编辑和内容审核。无支付或银行卡功能。
 
-**在线开发状态：** 首页、分类筛选、搜索、作品详情、章节阅读、浏览器本地书架，以及 GitHub OAuth 登录流程已实现。当前作品和章节是演示内容；书架保存在当前浏览器。
+## Cloudflare Pages 与 D1 部署
 
-## 本地预览
+1. 将仓库连接到 Cloudflare Pages，Framework preset 选 **None**，Build command 留空，Build output directory 使用 `.`。
+2. 在 Cloudflare 创建 D1 数据库，数据库名称建议 `zhischooler-novel`。复制数据库 ID。
+3. 修改 `wrangler.toml` 中的 `database_id` 为真实 D1 ID；Cloudflare Pages 项目使用 Wrangler 配置时，确认项目关联此配置。也可以在 Pages 项目 **Settings → Functions → D1 database bindings** 中绑定变量名 `DB` 到刚创建的数据库。
+4. 在仓库目录执行数据库迁移（需安装 Wrangler 并登录 Cloudflare）：
 
-可用任意静态服务器预览阅读界面，例如在项目目录运行：
+   ```bash
+   npx wrangler d1 migrations apply zhischooler-novel --remote
+   ```
 
-```bash
-python3 -m http.server 8080
-```
+   首次迁移会创建用户、小说、章节、书架和阅读进度表，并导入四部演示小说及章节。若你用 Dashboard 绑定而未使用 `wrangler.toml`，可用 D1 控制台执行 `migrations/0001_init.sql`。
+5. Pages 项目设置中添加变量/密钥：
+   - `GITHUB_CLIENT_ID`：GitHub OAuth App Client ID
+   - `GITHUB_CLIENT_SECRET`：GitHub OAuth App Client Secret（Secret）
+   - `SESSION_SECRET`：随机长密钥（Secret，可用 `openssl rand -base64 32` 生成）
+   - `ADMIN_GITHUB_IDS`：管理员 GitHub 数字用户 ID，逗号分隔（推荐）
+   - 或 `ADMIN_GITHUB_LOGINS`：管理员 GitHub 登录名，逗号分隔
+6. 创建 GitHub OAuth App：Homepage URL 填 Pages 域名；Authorization callback URL 填 `https://<Pages域名>/api/auth/callback`。保存变量后重新部署。
+7. 首次部署后，管理员用配置的 GitHub 账号登录，访问 `https://<Pages域名>/#/admin`。
 
-然后打开 `http://localhost:8080`。静态预览不包含 Cloudflare Functions，因此 GitHub 登录需部署到 Cloudflare Pages 后测试。
+不要公开提交 OAuth Client Secret 或 `SESSION_SECRET`。管理员列表应只配置可信账号。数据库首次初始化及生产部署前，请先确认目标 D1 数据库。
 
-## 部署到 Cloudflare Pages（免费方案）
+## 功能
 
-1. 在 Cloudflare Dashboard 选择 **Workers & Pages → Create application → Pages → Connect to Git**，连接本仓库 `Zhischooler/zhischooler-novel`。
-2. Framework preset 选择 **None**；Build command 留空；Build output directory 填 `/`（或 `.`，以 Dashboard 提示为准）。本项目没有构建步骤。
-3. 部署成功后，在 GitHub 开发者设置中创建 **OAuth App**：
-   - Homepage URL：`https://<你的 Pages 域名>`
-   - Authorization callback URL：`https://<你的 Pages 域名>/api/auth/callback`
-4. 在 Pages 项目的 **Settings → Variables and Secrets** 添加以下生产环境变量。`GITHUB_CLIENT_SECRET` 和 `SESSION_SECRET` 必须设为 Secret：
-   - `GITHUB_CLIENT_ID`：OAuth App 的 Client ID
-   - `GITHUB_CLIENT_SECRET`：OAuth App 的 Client Secret（Secret）
-   - `SESSION_SECRET`：一条足够随机的长密钥（Secret；可用 `openssl rand -base64 32` 生成）
-5. 保存后重新部署。OAuth 回调域名必须与 GitHub OAuth App 中填写的完全一致。
+- 首页/分类/搜索：通过 D1 查询已发布作品，结果分页（每页 8 部，API 可调）。
+- 作品及章节：作品目录和章节正文保存在 D1，阅读章节支持目录分页。
+- 书架和阅读进度：登录用户的数据按 GitHub 数字 ID 隔离并保存至 D1；未登录时不会伪装成持久保存。
+- 管理端：GitHub 管理员 allowlist；新增/编辑作品与章节；草稿、待审核、发布、驳回状态；审核队列及分页作品列表。
+- 内容审核：仅 `published` 作品及章节对公众可见。请只上传自己拥有版权或已获授权的内容。
 
-Cloudflare Pages Free 通常可用于此类个人项目；Cloudflare/GitHub 可能会调整方案和配额，创建账号或绑定项目时请以各自 Dashboard 当前显示为准。此项目不需要支付集成或银行卡字段。
+## API 概览
 
-## GitHub OAuth 安全说明
+- `GET /api/novels?page=1&limit=8&category=都市&q=...`
+- `GET /api/novels/:id?page=1&limit=20`
+- `GET /api/novels/:id/chapters?page=1&limit=30`
+- `GET /api/chapters/:id`
+- `GET/POST/DELETE /api/shelf`
+- `GET/PUT /api/progress`
+- 管理员：`GET/POST /api/admin/novels`、`GET/PUT/DELETE /api/admin/novels/:id`、`GET/PATCH /api/admin/reviews`、`GET/PATCH /api/admin/moderation`
 
-- OAuth `state` 使用短期 HttpOnly、Secure、SameSite=Lax Cookie 校验，防止跨站请求伪造。
-- GitHub access token 仅在服务端用于读取公开账号资料，不下发到浏览器，也不持久保存。
-- 登录会话由 `SESSION_SECRET` 签名，有效期 7 天；浏览器 Cookie 为 HttpOnly、Secure、SameSite=Lax。
-- GitHub OAuth 登录只标识读者身份。目前书架只存在本地浏览器，不会同步到账号或数据库。
-
-## 目录结构
-
-```text
-.
-├── index.html
-├── styles.css
-├── app.js
-├── data.js
-└── functions/
-    ├── _shared/auth.js
-    └── api/
-        ├── auth/github.js
-        ├── auth/callback.js
-        ├── me.js
-        └── logout.js
-```
-
-## 后续可以添加
-
-- Cloudflare D1 持久化小说、章节、用户书架和阅读进度
-- 管理员作品编辑界面、内容审核与分页
-- 自定义域名、站点图标及搜索引擎元信息
-
-请仅发布你拥有版权或已获授权的小说内容。
+本项目使用 Cloudflare 免费方案可用的服务为目标，但免费配额与产品设置可能变化；以 Cloudflare Dashboard 当前显示为准。无银行卡、支付网关或付费内容设计。
