@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+.login-page { min-height: 100vh; display: flex; flex-direction: column; background: #f6f3ed; }
+.login-topbar { height: 78px; max-width: 1180px; width: 100%; margin: 0 auto; padding: 0 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(39,44,40,.08); }
+.login-back,.admin-back { color: #85877e; font-size: 12px; }
+.login-main { width: min(940px, calc(100% - 36px)); margin: auto; padding: 64px 0 76px; }
+.login-heading { text-align: center; margin-bottom: 38px; }
+.login-heading h1 { font-family: var(--serif); font-size: clamp(30px,5vw,42px); font-weight: 500; margin: 12px 0 8px; }
+.login-heading p { color: #85877e; font-size: 13px; }
+.login-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.login-card { min-height: 300px; padding: 34px; background: #fffdf8; border: 1px solid #e6e2d9; display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 12px 35px rgba(39,44,40,.04); }
+.login-card-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #e8ebe2; color: #526b55; font-size: 20px; margin-bottom: 24px; }
+.login-card .eyebrow { font-size: 9px; }
+.login-card h2 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin: 8px 0 8px; }
+.login-card p { color: #85877e; font-size: 12px; line-height: 1.9; margin-bottom: 20px; }
+.login-cta { margin-top: auto; min-width: 190px; justify-content: space-between; }
+.admin-login-card { background: #f1f0e9; }
+.admin-login-card .login-card-icon { background: #e7dfce; color: #806b43; }
+.admin-login-card .secondary-button { display: inline-flex; gap: 16px; align-items: center; color: #3e5541; }
+.login-message { min-height: 20px; text-align: center; font-size: 12px; color: #9b554d; margin: 18px 0 0; }
+.login-footer { text-align: center; padding: 24px; border-top: 1px solid #e6e2d9; color: #85877e; font-size: 10px; }
+@media (max-width:640px) { .login-topbar { height:68px; padding:0 20px; }.login-main { padding:44px 0; }.login-options { grid-template-columns:1fr; }.login-card { min-height:260px; padding:28px; } }

@@ -8,32 +8,21 @@
   <title>纸间 · 把时间交给好故事</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/data.js"></script>
   <script defer src="/app.js"></script>
-  <script defer src="/auth-account-prompt.js"></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#/" aria-label="纸间首页"><span class="brand-mark">纸</span><span>纸间</span></a>
-    <nav class="main-nav" aria-label="主导航">
-      <a href="#/" data-nav="home">发现</a>
-      <a href="#/category/全部" data-nav="categories">分类</a>
-      <a href="#/library" data-nav="library">我的书架</a>
-    </nav>
-    <div class="top-actions">
-      <button class="icon-button" id="search-toggle" aria-label="搜索" title="搜索">⌕</button>
-      <div id="auth-area"><a class="login-button" href="/api/auth/github">GitHub 登录 <span aria-hidden="true">↗</span></a></div>
-      <button class="mobile-menu" id="mobile-menu" aria-label="打开菜单">☰</button>
-    </div>
+    <nav class="main-nav" aria-label="主导航"><a href="#/" data-nav="home">发现</a><a href="#/category/全部" data-nav="categories">分类</a><a href="#/library" data-nav="library">我的书架</a></nav>
+    <div class="top-actions"><button class="icon-button" id="search-toggle" aria-label="搜索" title="搜索">⌕</button><div id="auth-area"><a class="login-button" href="/login.html">登录 <span aria-hidden="true">↗</span></a></div><button class="mobile-menu" id="mobile-menu" aria-label="打开菜单">☰</button></div>
   </header>
   <main id="app" tabindex="-1"><div class="loading">正在翻开新的一页…</div></main>
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="#/"><span class="brand-mark">纸</span><span>纸间</span></a>
-    <p>给故事一个安静的角落。</p>
-    <span class="footer-note">独立阅读 · 无广告 · 持续打磨中</span>
-  </footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#/"><span class="brand-mark">纸</span><span>纸间</span></a><p>给故事一个安静的角落。</p><span class="footer-note">独立阅读 · 无广告 · 持续打磨中</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
