@@ -1,18 +1,25 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3ed">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3ed">
   <title>管理员后台 · 纸间</title>
-  <link rel="stylesheet" href="/styles.css?v=login-fix-2">
-  <link rel="stylesheet" href="/theme-fix.css?v=login-fix-2">
-  <link rel="stylesheet" href="/admin.css?v=login-fix-2">
-  <script defer src="/admin.js?v=login-fix-2"></script>
+  <link rel="stylesheet" href="/styles.css?v=login-fix-3"><link rel="stylesheet" href="/theme-fix.css?v=login-fix-3"><link rel="stylesheet" href="/admin.css?v=login-fix-3">
+  <script defer src="/admin.js?v=login-fix-3"></script>
+  <style>
+    #admin-login[hidden],#admin-dashboard[hidden],.admin-view[hidden] { display:none!important }
+    .admin-login-button { display:inline-flex;align-items:center;justify-content:space-between;min-height:48px;background:#526b55;color:#fff;padding:13px 18px;text-decoration:none }
+    .admin-account { display:flex;align-items:center;gap:10px }
+    .admin-login-actions { display:grid;gap:12px;margin:18px auto;max-width:330px;text-align:left }
+    .admin-login-actions label { font-size:12px;color:#666b62 }
+    .admin-login-actions input { width:100%;padding:11px;border:1px solid #d5d4cb;background:#fff;border-radius:4px }
+    .admin-login-actions button { min-height:46px;border:0;border-radius:4px;background:#526b55;color:#fff;padding:12px 16px;cursor:pointer }
+    .admin-actions .danger { color:#9b554d }
+  </style>
 </head>
 <body class="admin-body">
-  <main class="admin-shell"><header class="admin-header"><a class="brand" href="/"><span class="brand-mark">纸</span><span>纸间后台</span></a><div id="admin-account" class="admin-account"></div></header>
-    <section id="admin-login" class="admin-login"><div class="admin-login-card"><span class="eyebrow">AUTHORIZED ACCESS</span><h1>管理员登录</h1><p id="admin-login-message">请通过 GitHub 授权，并确保当前账号已在 Cloudflare 配置为管理员。</p><a class="primary-button admin-login-button" href="/api/auth/github?return=%2Fadmin.html">GitHub 管理员登录 <span aria-hidden="true">→</span></a><a class="admin-back" href="/">返回首页</a></div></section>
+  <main class="admin-shell">
+    <header class="admin-header"><a class="brand" href="/"><span class="brand-mark">纸</span><span>纸间后台</span></a><div id="admin-account" class="admin-account"></div></header>
+    <section id="admin-login" class="admin-login"><div class="admin-login-card"><span class="eyebrow">AUTHORIZED ACCESS</span><h1>管理员登录</h1><p id="admin-login-message">正在验证管理员身份…</p><div id="admin-login-actions" class="admin-login-actions"><form id="admin-login-form"><label for="admin-account-hint">管理员 GitHub 用户名（如当前登录错了可切换）</label><input id="admin-account-hint" name="github_login" autocomplete="username" placeholder="GitHub 用户名（可留空）"><button type="submit">使用 GitHub 登录后台 →</button></form><a class="admin-back" href="/login.html#admin">选择其他登录入口</a><a class="admin-back" href="/">返回首页</a></div></div></section>
     <section id="admin-dashboard" class="admin-dashboard" hidden>
       <aside class="admin-sidebar"><button class="admin-nav active" data-admin-view="books" type="button">作品管理</button><button class="admin-nav" data-admin-view="new" type="button">新建作品</button><button class="admin-nav" data-admin-view="reviews" type="button">待审核</button></aside>
       <div class="admin-content">

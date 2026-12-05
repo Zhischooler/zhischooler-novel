@@ -1,22 +1,32 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3ed">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed"><meta name="description" content="登录纸间：同步书架和阅读进度，或管理作品。">
   <title>登录 · 纸间</title>
-  <link rel="stylesheet" href="/styles.css?v=login-fix-2">
-  <link rel="stylesheet" href="/theme-fix.css?v=login-fix-2">
-  <link rel="stylesheet" href="/login.css?v=login-fix-2">
-  <script defer src="/login.js?v=login-fix-2"></script>
+  <link rel="stylesheet" href="/styles.css?v=login-fix-3"><link rel="stylesheet" href="/theme-fix.css?v=login-fix-3"><link rel="stylesheet" href="/login.css?v=login-fix-3">
+  <script defer src="/login.js?v=login-fix-3"></script>
+  <style>
+    .login-card .login-cta { background:#526b55!important;color:#fff!important;min-height:48px;display:inline-flex;align-items:center;justify-content:space-between;padding:14px 20px;border-radius:4px }
+    .login-card .secondary-button.login-cta { background:#fff!important;color:#3e5541!important;border:1px solid #d5d4cb }
+    .account-switch { width:100%;margin-top:16px;display:grid;gap:8px }
+    .account-switch label { color:#666b62;font-size:12px }
+    .account-switch input { width:100%;padding:11px 12px;border:1px solid #d5d4cb;border-radius:4px;background:#fffdf8 }
+    .account-switch button { justify-self:start;border:0;background:transparent;color:#526b55;text-decoration:underline;padding:4px 0;cursor:pointer;font:inherit;font-size:12px }
+    .login-card .login-cta:focus-visible,.account-switch input:focus-visible,.account-switch button:focus-visible { outline:3px solid #b89a5d;outline-offset:3px }
+  </style>
 </head>
 <body class="login-page">
-  <header class="login-topbar"><a class="brand" href="/"><span class="brand-mark">纸</span><span>纸间</span></a><a class="login-back" href="/">返回首页</a></header>
+  <header class="login-topbar"><a class="brand" href="/" aria-label="返回纸间首页"><span class="brand-mark">纸</span><span>纸间</span></a><a class="login-back" href="/">返回首页</a></header>
   <main class="login-main">
     <div class="login-heading"><span class="eyebrow">WELCOME TO PAPER</span><h1>欢迎回到纸间</h1><p>请选择登录身份。</p></div>
     <div class="login-options">
-      <section class="login-card" id="reader-login"><span class="login-card-icon" aria-hidden="true">◌</span><span class="eyebrow">FOR READERS</span><h2>读者登录</h2><p>使用任意 GitHub 账号登录，并同步书架与阅读进度。</p><a class="primary-button login-cta" href="/api/auth/github?return=%2F">GitHub 读者登录 <span aria-hidden="true">→</span></a></section>
-      <section class="login-card admin-login-card" id="admin-login"><span class="login-card-icon" aria-hidden="true">✦</span><span class="eyebrow">AUTHORIZED ACCESS</span><h2>管理员登录</h2><p>仅 Cloudflare 中配置的管理员 GitHub 账号可以进入后台。</p><a class="secondary-button login-cta" href="/api/auth/github?return=%2Fadmin.html">GitHub 管理员登录 <span aria-hidden="true">→</span></a></section>
+      <section class="login-card" id="reader-login"><span class="login-card-icon" aria-hidden="true">◌</span><span class="eyebrow">FOR READERS</span><h2>读者登录</h2><p>使用 GitHub 登录并同步书架与阅读进度。需要更换账号时，可填写 GitHub 用户名。</p>
+        <form class="account-switch" data-github-login-form><label for="reader-github-login">切换 GitHub 账号（可选）</label><input id="reader-github-login" name="github_login" autocomplete="username" placeholder="GitHub 用户名"><a class="primary-button login-cta" data-oauth-link href="/api/auth/github?return=%2F">GitHub 读者登录 <span aria-hidden="true">→</span></a><button type="submit">使用填写的账号继续</button></form>
+      </section>
+      <section class="login-card admin-login-card" id="admin-login"><span class="login-card-icon" aria-hidden="true">✦</span><span class="eyebrow">AUTHORIZED ACCESS</span><h2>管理员登录</h2><p>仅 Cloudflare 已配置的管理员 GitHub 账号可以进入后台。可填写用户名切换当前 GitHub 账号。</p>
+        <form class="account-switch" data-github-login-form><label for="admin-github-login">管理员 GitHub 用户名（可选）</label><input id="admin-github-login" name="github_login" autocomplete="username" placeholder="GitHub 用户名"><a class="secondary-button login-cta" data-oauth-link href="/api/auth/github?return=%2Fadmin.html">GitHub 管理员登录 <span aria-hidden="true">→</span></a><button type="submit">使用填写的账号继续</button></form>
+      </section>
     </div>
     <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
   </main>
