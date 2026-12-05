@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ed">
-  <meta name="description" content="登录纸间，继续阅读喜欢的故事，或进入管理员后台。">
+  <meta name="description" content="登录纸间：读者同步书架和阅读进度，管理员维护作品与内容。">
   <title>登录 · 纸间</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/login.css">
-  <script defer src="/login.js"></script>
+  <link rel="stylesheet" href="/styles.css?v=d524ee9">
+  <link rel="stylesheet" href="/login.css?v=d524ee9">
+  <script defer src="/login.js?v=d524ee9"></script>
 </head>
 <body class="login-page">
   <header class="login-topbar">
@@ -19,21 +19,21 @@
     <a class="login-back" href="/">返回首页</a>
   </header>
   <main class="login-main">
-    <div class="login-heading"><span class="eyebrow">WELCOME TO PAPER</span><h1>欢迎回到纸间</h1><p>选择你的入口，继续一段故事。</p></div>
+    <div class="login-heading"><span class="eyebrow">WELCOME TO PAPER</span><h1>欢迎回到纸间</h1><p>请选择登录身份。</p></div>
     <div class="login-options">
       <section class="login-card" id="reader-login">
         <span class="login-card-icon" aria-hidden="true">◌</span>
         <span class="eyebrow">FOR READERS</span>
         <h2>读者登录</h2>
-        <p>使用 GitHub 登录以同步书架和阅读进度。</p>
-        <a class="primary-button login-cta" href="/api/auth/github?return=%2F">使用 GitHub 登录 <span>→</span></a>
+        <p>通过 GitHub 登录读者账号，用于同步你的书架和阅读进度。任何 GitHub 账号都可以使用。</p>
+        <a class="primary-button login-cta" href="/api/auth/github?return=%2F" aria-label="使用 GitHub 登录读者账号">GitHub 读者登录 <span>→</span></a>
       </section>
       <section class="login-card admin-login-card" id="admin-login">
         <span class="login-card-icon" aria-hidden="true">✦</span>
         <span class="eyebrow">AUTHORIZED ACCESS</span>
         <h2>管理员登录</h2>
-        <p>仅允许 Cloudflare 中已授权的 GitHub 管理员账号进入后台。每次进入后台都需要重新通过 GitHub 授权。</p>
-        <a class="secondary-button login-cta" href="/api/auth/github?return=%2Fadmin.html">进入管理员后台 <span>→</span></a>
+        <p>使用已在 Cloudflare 配置为管理员的 GitHub 账号登录，管理作品和章节。普通读者账号不能进入后台。</p>
+        <a class="secondary-button login-cta" href="/api/auth/github?return=%2Fadmin.html" aria-label="使用 GitHub 登录管理员后台">GitHub 管理员登录 <span>→</span></a>
       </section>
     </div>
     <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
