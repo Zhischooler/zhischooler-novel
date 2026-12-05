@@ -5,52 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ed">
   <title>管理员后台 · 纸间</title>
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/admin.css">
-  <script defer src="/admin.js"></script>
+  <link rel="stylesheet" href="/styles.css?v=login-fix-1">
+  <link rel="stylesheet" href="/admin.css?v=login-fix-1">
+  <script defer src="/admin.js?v=login-fix-1"></script>
 </head>
 <body class="admin-body">
-  <main class="admin-shell">
-    <header class="admin-header">
-      <a class="brand" href="/"><span class="brand-mark">纸</span><span>纸间后台</span></a>
-      <div id="admin-account" class="admin-account"></div>
-    </header>
-    <section id="admin-login" class="admin-login">
-      <div class="admin-login-card">
-        <span class="eyebrow">AUTHORIZED ACCESS</span>
-        <h1>管理员登录</h1>
-        <p id="admin-login-message">进入后台前，请先通过统一登录页使用已授权的 GitHub 管理员账号重新登录。</p>
-        <a class="primary-button admin-login-button" href="/login.html#admin">前往登录 <span>→</span></a>
-        <a class="admin-back" href="/">返回纸间首页</a>
-      </div>
-    </section>
+  <main class="admin-shell"><header class="admin-header"><a class="brand" href="/"><span class="brand-mark">纸</span><span>纸间后台</span></a><div id="admin-account" class="admin-account"></div></header>
+    <section id="admin-login" class="admin-login"><div class="admin-login-card"><span class="eyebrow">AUTHORIZED ACCESS</span><h1>管理员登录</h1><p id="admin-login-message">请通过 GitHub 授权，并确保当前账号已在 Cloudflare 设置管理员 ID。</p><a class="primary-button admin-login-button" href="/login.html#admin">前往管理员登录 <span>→</span></a><a class="admin-back" href="/">返回首页</a></div></section>
     <section id="admin-dashboard" class="admin-dashboard" hidden>
-      <aside class="admin-sidebar">
-        <button class="admin-nav active" data-admin-view="books" type="button">作品管理</button>
-        <button class="admin-nav" data-admin-view="new" type="button">新建作品</button>
-        <button class="admin-nav" data-admin-view="reviews" type="button">待审核</button>
-      </aside>
+      <aside class="admin-sidebar"><button class="admin-nav active" data-admin-view="books" type="button">作品管理</button><button class="admin-nav" data-admin-view="new" type="button">新建作品</button><button class="admin-nav" data-admin-view="reviews" type="button">待审核</button></aside>
       <div class="admin-content">
-        <div id="admin-view-books" class="admin-view">
-          <div class="admin-title-row"><div><span class="eyebrow">CONTENT</span><h1>作品管理</h1></div><button id="admin-refresh" class="secondary-button" type="button">刷新</button></div>
-          <div class="admin-toolbar"><input id="admin-search" type="search" placeholder="搜索书名或作者"><select id="admin-status-filter"><option value="">全部状态</option><option value="published">已发布</option><option value="pending">待审核</option><option value="draft">草稿</option><option value="rejected">已拒绝</option></select></div>
-          <div id="admin-books" class="admin-books"></div>
-        </div>
-        <div id="admin-view-new" class="admin-view" hidden>
-          <div class="admin-title-row"><div><span class="eyebrow">EDITOR</span><h1 id="editor-heading">新建作品</h1></div></div>
-          <form id="novel-editor" class="novel-editor">
-            <input type="hidden" name="novel_id">
-            <label>书名<input name="title" required maxlength="120"></label><label>作者<input name="author" required maxlength="80"></label>
-            <div class="form-grid"><label>分类<input name="category" required maxlength="40" placeholder="都市 / 奇幻 / 悬疑"></label><label>封面<select name="cover"><option value="cover-south">南风绿</option><option value="cover-star">星空蓝</option><option value="cover-alley">巷陌红</option><option value="cover-moon">月色灰</option></select></label><label>状态<select name="status"><option value="draft">草稿</option><option value="pending">待审核</option><option value="published">已发布</option><option value="rejected">已拒绝</option></select></label><label>评分<input name="rating" maxlength="8" value="9.0"></label></div>
-            <label>标签（逗号分隔）<input name="tags" maxlength="320" placeholder="治愈, 青春, 文艺"></label><label>简介<textarea name="description" maxlength="2000" rows="4"></textarea></label><label>推荐语<textarea name="intro" maxlength="500" rows="2"></textarea></label>
-            <div class="chapter-editor-heading"><h2>章节</h2><button id="add-chapter" class="secondary-button" type="button">添加章节</button></div><div id="chapter-list"></div>
-            <div class="editor-actions"><button class="primary-button" type="submit">保存作品</button><button id="cancel-edit" class="secondary-button" type="button">取消</button></div>
-          </form>
-        </div>
+        <div id="admin-view-books" class="admin-view"><div class="admin-title-row"><div><span class="eyebrow">CONTENT</span><h1>作品管理</h1></div><button id="admin-refresh" class="secondary-button" type="button">刷新</button></div><div class="admin-toolbar"><input id="admin-search" type="search" placeholder="搜索书名或作者"><select id="admin-status-filter"><option value="">全部状态</option><option value="published">已发布</option><option value="pending">待审核</option><option value="draft">草稿</option><option value="rejected">已拒绝</option></select></div><div id="admin-books" class="admin-books"></div></div>
+        <div id="admin-view-new" class="admin-view" hidden><div class="admin-title-row"><div><span class="eyebrow">EDITOR</span><h1 id="editor-heading">新建作品</h1></div></div><form id="novel-editor" class="novel-editor"><input type="hidden" name="novel_id"><label>书名<input name="title" required maxlength="120"></label><label>作者<input name="author" required maxlength="80"></label><div class="form-grid"><label>分类<input name="category" required maxlength="40"></label><label>封面<select name="cover"><option value="cover-south">南风绿</option><option value="cover-star">星空蓝</option><option value="cover-alley">巷陌红</option><option value="cover-moon">月色灰</option></select></label><label>状态<select name="status"><option value="draft">草稿</option><option value="pending">待审核</option><option value="published">已发布</option><option value="rejected">已拒绝</option></select></label><label>评分<input name="rating" maxlength="8" value="9.0"></label></div><label>标签（逗号分隔）<input name="tags" maxlength="320"></label><label>简介<textarea name="description" maxlength="2000" rows="4"></textarea></label><label>推荐语<textarea name="intro" maxlength="500" rows="2"></textarea></label><div class="chapter-editor-heading"><h2>章节</h2><button id="add-chapter" class="secondary-button" type="button">添加章节</button></div><div id="chapter-list"></div><div class="editor-actions"><button class="primary-button" type="submit">保存作品</button><button id="cancel-edit" class="secondary-button" type="button">取消</button></div></form></div>
         <div id="admin-view-reviews" class="admin-view" hidden><div class="admin-title-row"><div><span class="eyebrow">MODERATION</span><h1>待审核内容</h1></div></div><div id="review-list" class="review-list"></div></div>
       </div>
     </section>
-  </main>
-  <div id="admin-toast" class="toast" role="status" aria-live="polite"></div>
+  </main><div id="admin-toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
