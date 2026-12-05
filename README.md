@@ -2,6 +2,8 @@
 
 基于 Cloudflare Pages Functions、D1 和 GitHub OAuth 的中文小说站。包含作品列表及分页、章节阅读、登录用户书架与阅读进度、管理员作品编辑和内容审核。
 
+**体验Demo:[https://zhischooler-novel.pages.dev](https://zhischooler-novel.pages.dev)**
+
 ## 部署状态
 
 - 仓库分支：`main`
