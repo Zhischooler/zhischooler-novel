@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ed">
   <title>管理员后台 · 纸间</title>
-  <link rel="stylesheet" href="/styles.css?v=login-fix-1">
-  <link rel="stylesheet" href="/admin.css?v=login-fix-1">
-  <script defer src="/admin.js?v=login-fix-1"></script>
+  <link rel="stylesheet" href="/styles.css?v=login-fix-2">
+  <link rel="stylesheet" href="/theme-fix.css?v=login-fix-2">
+  <link rel="stylesheet" href="/admin.css?v=login-fix-2">
+  <script defer src="/admin.js?v=login-fix-2"></script>
 </head>
 <body class="admin-body">
   <main class="admin-shell"><header class="admin-header"><a class="brand" href="/"><span class="brand-mark">纸</span><span>纸间后台</span></a><div id="admin-account" class="admin-account"></div></header>
-    <section id="admin-login" class="admin-login"><div class="admin-login-card"><span class="eyebrow">AUTHORIZED ACCESS</span><h1>管理员登录</h1><p id="admin-login-message">请通过 GitHub 授权，并确保当前账号已在 Cloudflare 设置管理员 ID。</p><a class="primary-button admin-login-button" href="/login.html#admin">前往管理员登录 <span>→</span></a><a class="admin-back" href="/">返回首页</a></div></section>
+    <section id="admin-login" class="admin-login"><div class="admin-login-card"><span class="eyebrow">AUTHORIZED ACCESS</span><h1>管理员登录</h1><p id="admin-login-message">请通过 GitHub 授权，并确保当前账号已在 Cloudflare 配置为管理员。</p><a class="primary-button admin-login-button" href="/api/auth/github?return=%2Fadmin.html">GitHub 管理员登录 <span aria-hidden="true">→</span></a><a class="admin-back" href="/">返回首页</a></div></section>
     <section id="admin-dashboard" class="admin-dashboard" hidden>
       <aside class="admin-sidebar"><button class="admin-nav active" data-admin-view="books" type="button">作品管理</button><button class="admin-nav" data-admin-view="new" type="button">新建作品</button><button class="admin-nav" data-admin-view="reviews" type="button">待审核</button></aside>
       <div class="admin-content">

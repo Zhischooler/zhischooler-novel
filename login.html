@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ed">
   <title>登录 · 纸间</title>
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/login.css">
-  <script defer src="/login.js"></script>
+  <link rel="stylesheet" href="/styles.css?v=login-fix-2">
+  <link rel="stylesheet" href="/theme-fix.css?v=login-fix-2">
+  <link rel="stylesheet" href="/login.css?v=login-fix-2">
+  <script defer src="/login.js?v=login-fix-2"></script>
 </head>
 <body class="login-page">
   <header class="login-topbar"><a class="brand" href="/"><span class="brand-mark">纸</span><span>纸间</span></a><a class="login-back" href="/">返回首页</a></header>
   <main class="login-main">
     <div class="login-heading"><span class="eyebrow">WELCOME TO PAPER</span><h1>欢迎回到纸间</h1><p>请选择登录身份。</p></div>
     <div class="login-options">
-      <section class="login-card" id="reader-login"><span class="login-card-icon">◌</span><span class="eyebrow">FOR READERS</span><h2>读者登录</h2><p>使用任意 GitHub 账号登录，并同步书架与阅读进度。</p><a class="primary-button login-cta" href="/api/auth/github?return=%2F">使用 GitHub 登录 <span>→</span></a></section>
-      <section class="login-card admin-login-card" id="admin-login"><span class="login-card-icon">✦</span><span class="eyebrow">AUTHORIZED ACCESS</span><h2>管理员登录</h2><p>仅 Cloudflare 中配置的管理员 GitHub 账号可以进入后台。</p><a class="secondary-button login-cta" href="/api/auth/github?return=%2Fadmin.html">进入管理员后台 <span>→</span></a></section>
+      <section class="login-card" id="reader-login"><span class="login-card-icon" aria-hidden="true">◌</span><span class="eyebrow">FOR READERS</span><h2>读者登录</h2><p>使用任意 GitHub 账号登录，并同步书架与阅读进度。</p><a class="primary-button login-cta" href="/api/auth/github?return=%2F">GitHub 读者登录 <span aria-hidden="true">→</span></a></section>
+      <section class="login-card admin-login-card" id="admin-login"><span class="login-card-icon" aria-hidden="true">✦</span><span class="eyebrow">AUTHORIZED ACCESS</span><h2>管理员登录</h2><p>仅 Cloudflare 中配置的管理员 GitHub 账号可以进入后台。</p><a class="secondary-button login-cta" href="/api/auth/github?return=%2Fadmin.html">GitHub 管理员登录 <span aria-hidden="true">→</span></a></section>
     </div>
     <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
   </main>

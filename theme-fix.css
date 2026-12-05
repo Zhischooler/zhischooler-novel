@@ -1,0 +1,18 @@
+:root {
+  --paper: #f6f3ed;
+  --ink: #272c28;
+  --muted: #85877e;
+  --line: #e6e2d9;
+  --accent: #526b55;
+  --accent-dark: #3e5541;
+  --serif: "Noto Serif SC", Georgia, serif;
+  --sans: "DM Sans", "Noto Serif SC", sans-serif;
+}
+
+/* The previous stylesheet accidentally contained JavaScript at its start, so its
+   design tokens were never defined. Restore readable, visible controls here. */
+.primary-button { background: var(--accent); color: #fff; }
+.login-cta { min-height: 48px; color: #fff; }
+.login-card .secondary-button { color: var(--accent-dark); }
+.login-card a { text-decoration: none; }
+.login-card a:focus-visible, .login-card a:hover { outline: 2px solid var(--accent); outline-offset: 3px; }
